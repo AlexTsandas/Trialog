@@ -11,4 +11,5 @@ func SetupRoutes(app *gin.Engine) {
 	app.POST("/auth/signup", handlers.SignUp)
 	app.POST("/auth/login", handlers.SignIn)
 	app.POST("/auth/refresh", handlers.Refresh)
+	app.POST("/auth/logout", handlers.Logout)
 }

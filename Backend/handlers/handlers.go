@@ -182,3 +182,23 @@ func Refresh(c *gin.Context) {
 	c.Header("Cache-Control", "no-store")
 	c.JSON(http.StatusOK, gin.H{"access_token": accessToken})
 }
+
+func Logout(c *gin.Context) {
+	refreshToken, err := c.Cookie("refresh_token")
+	if err == nil && refreshToken != "" {
+		_, err := config.DB.Exec(
+			c.Request.Context(),
+			`UPDATE sessions
+             SET revoked_at = CURRENT_TIMESTAMP
+             WHERE refresh_token_hash = $1 AND revoked_at IS NULL`,
+			hashRefreshToken(refreshToken),
+		)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not log out"})
+			return
+		}
+	}
+
+	setRefreshCookie(c, "", time.Unix(0, 0))
+	c.Status(http.StatusNoContent)
+}
