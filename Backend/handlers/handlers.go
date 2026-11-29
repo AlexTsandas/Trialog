@@ -6,12 +6,13 @@ import (
 
 	"time"
 
+	"crypto/rand"
+
 	"github.com/AlexTsandas/Trialog/Backend/config"
+	"github.com/AlexTsandas/Trialog/Backend/services"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 	"golang.org/x/crypto/bcrypt"
-
-	"crypto/rand"
 )
 
 func GetTest(c *gin.Context) {
@@ -40,6 +41,11 @@ func SignUp(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Password exceeds 72 bytes"})
 		return
 	}
+	code, err := services.GenerateVerificationCode()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not generate verification code"})
+		return
+	}
 
 	passwordHash, err := bcrypt.GenerateFromPassword([]byte(input.Password), bcrypt.DefaultCost)
 	if err != nil {
@@ -47,20 +53,43 @@ func SignUp(c *gin.Context) {
 		return
 	}
 
-	_, err = config.DB.Exec(
-		c.Request.Context(),
-		`INSERT INTO users (username, email, password_hash)
-     VALUES ($1, $2, $3)`,
-		input.Username,
-		input.Email,
-		string(passwordHash),
-	)
+	codeHash, err := bcrypt.GenerateFromPassword([]byte(code), bcrypt.DefaultCost)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not save user"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not hash verification code"})
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{"message": "User created successfully"})
+	_, err = config.DB.Exec(
+		c.Request.Context(),
+		`INSERT INTO pending_signups (username, email, password_hash, code_hash)
+     VALUES ($1, $2, $3, $4)`,
+		input.Username,
+		input.Email,
+		string(passwordHash),
+		string(codeHash),
+	)
+	if err := services.SendEmail(input.Email, code); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not send verification email"})
+		return
+	}
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not save pending signup"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Verification email sent"})
+}
+
+func VerifyEmail(c *gin.Context) {
+	var input struct {
+		Email string `json:"email" binding:"required,email"`
+		Code  string `json:"code" binding:"required,len=6,numeric"`
+	}
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
+		return
+	}
+
 }
 
 type signInRequest struct {
