@@ -13,4 +13,7 @@ func SetupRoutes(app *gin.Engine) {
 	app.POST("/auth/refresh", handlers.Refresh)
 	app.POST("/auth/logout", handlers.Logout)
 	app.POST("/auth/verify-email", handlers.VerifyEmail)
+	app.POST("/auth/forgot-password", handlers.ForgotPassword)
+	app.POST("/auth/verify-password-reset", handlers.VerifyPasswordReset)
+	app.POST("/auth/reset-password", handlers.ResetPassword)
 }
