@@ -41,8 +41,11 @@ Build a production-oriented messaging application while exploring real-time comm
 ## Progress
 
 This is my first time building authentication with Go and PostgreSQL.
-So far, I’ve connected the backend to PostgreSQL, created the `users`
-table with Goose, and verified in Postman that signup saves new users
-with hashed passwords.
+I've connected the Go backend to PostgreSQL and implemented email signup
+with verification, password login, and password reset. The backend issues
+access tokens for protected routes, rotates refresh tokens, and revokes
+sessions on logout. I verified these flows in Postman.
 
-Next, I’m building login and using an access token to protect a test route.
+I've registered a Google OAuth client for local development. Next, I'm
+connecting it to the Go backend, then adding GitHub sign-in and building
+the React authentication screens.
