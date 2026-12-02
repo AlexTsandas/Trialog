@@ -49,3 +49,10 @@ sessions on logout. I verified these flows in Postman.
 I've registered a Google OAuth client for local development. Next, I'm
 connecting it to the Go backend, then adding GitHub sign-in and building
 the React authentication screens.
+
+## Google sign-in (planned)
+
+The Go backend will exchange Google's one-time authorization code and verify
+the signed ID token. Returning users will start a normal Trialog session.
+New users will choose a unique username before Trialog creates their account.
+If they leave early, they can resume while their pending signup is still valid.
