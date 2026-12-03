@@ -289,7 +289,7 @@ func SignIn(c *gin.Context) {
 
 	err := config.DB.QueryRow(
 		c.Request.Context(),
-		`SELECT id, password_hash FROM users WHERE email = $1`,
+		`SELECT id, password_hash FROM users WHERE email = $1 AND password_hash IS NOT NULL`,
 		input.Email,
 	).Scan(&userID, &storedHash)
 
@@ -425,7 +425,7 @@ func ForgotPassword(c *gin.Context) {
 
 	err := config.DB.QueryRow(
 		c.Request.Context(),
-		`SELECT id FROM users WHERE email = $1`,
+		`SELECT id FROM users WHERE email = $1 AND password_hash IS NOT NULL`,
 		input.Email,
 	).Scan(&userID)
 	const resetMessage = "If an account exists for this email, we'll send a reset code."

@@ -16,4 +16,7 @@ func SetupRoutes(app *gin.Engine) {
 	app.POST("/auth/forgot-password", handlers.ForgotPassword)
 	app.POST("/auth/verify-password-reset", handlers.VerifyPasswordReset)
 	app.POST("/auth/reset-password", handlers.ResetPassword)
+	app.GET("/auth/google/start", handlers.StartGoogleSignIn)
+	app.GET("/auth/google/callback", handlers.GoogleCallback)
+	app.POST("/auth/google/complete", handlers.CompleteGoogleSignUp)
 }

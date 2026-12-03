@@ -27,7 +27,9 @@ func main() {
 	}
 	config.DB = db
 	defer db.Close()
-	app := gin.Default()
+	//app := gin.Default()
+	app := gin.New()
+	app.Use(gin.LoggerWithConfig(gin.LoggerConfig{SkipQueryString: true}), gin.Recovery())
 
 	PORT := os.Getenv("PORT")
 	if PORT == "" {
