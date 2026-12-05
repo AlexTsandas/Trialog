@@ -46,12 +46,17 @@ with verification, password login, and password reset. The backend issues
 access tokens for protected routes, rotates refresh tokens, and revokes
 sessions on logout. I verified these flows in Postman.
 
-### Google sign-in
+### Google and GitHub sign-in
 
-I've added the Go routes for Google signup and sign-in. New users choose
-a unique Trialog username before getting a session. Returning users sign
-in to their existing account. Each email has one sign-in method.
+I've added signup and sign-in with Google and GitHub. New users choose a
+unique Trialog username before getting a session. Returning users sign in
+to their existing account. Both providers use the same session flow as
+email and password.
 
-I verified that Go could exchange the authorization code and validate
-Google's ID token. Next, I'll test first-time signup, repeat sign-in, and
-session refresh, then add GitHub sign-in and build the React auth screens.
+I tested first-time signup and repeat sign-in with both providers in the
+browser. I also confirmed that Trialog asks users to use their original
+sign-in method when the email is already registered.
+
+Next, I'll build the React auth screens. Signup and password reset emails
+use a test inbox locally. I'll switch delivery to each user's email when
+Trialog moves outside localhost.
