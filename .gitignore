@@ -27,3 +27,5 @@ coverage.out
 # Operating system files
 .DS_Store
 Thumbs.db
+
+/mynotes/

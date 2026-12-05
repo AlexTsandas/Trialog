@@ -19,4 +19,7 @@ func SetupRoutes(app *gin.Engine) {
 	app.GET("/auth/google/start", handlers.StartGoogleSignIn)
 	app.GET("/auth/google/callback", handlers.GoogleCallback)
 	app.POST("/auth/google/complete", handlers.CompleteGoogleSignUp)
+	app.GET("/auth/github/start", handlers.StartGitHubSignIn)
+	app.GET("/auth/github/callback", handlers.GitHubCallback)
+	app.POST("/auth/github/complete", handlers.CompleteGitHubSignUp)
 }
