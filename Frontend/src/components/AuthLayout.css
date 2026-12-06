@@ -1,0 +1,111 @@
+.auth-page.dark {
+  --primary: #f36b32;
+  --primary-foreground: #0d0d0d;
+  --ring: #f36b32;
+  --vinyl-visible: clamp(88px, 13svh, 118px);
+  --vinyl-width: min(1040px, 132vw);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px 16px;
+}
+
+.auth-card {
+  width: min(100%, 396px);
+  padding: 22px 26px 24px;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background: #161616;
+  box-shadow: 0 16px 44px rgb(0 0 0 / 36%);
+  overflow-wrap: anywhere;
+}
+
+.auth-card > h1 {
+  margin-bottom: 14px;
+}
+
+.auth-card > form {
+  gap: 12px;
+}
+
+.vinyl-position {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - var(--vinyl-visible));
+  left: 50%;
+  width: var(--vinyl-width);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.vinyl-record {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #35322e;
+  background:
+    repeating-radial-gradient(circle closest-side,
+      transparent 0 3px, #b4a99c20 3.5px 4px, transparent 4.7px 6px),
+    conic-gradient(#101010, #262322 50deg, #111 105deg,
+      #292624 141deg, #171615 178deg, #242120 221deg,
+      #101010 270deg, #262322 312deg, #101010);
+  animation: vinyl-spin 40s linear infinite;
+}
+
+.vinyl-record::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-conic-gradient(
+    from 146.5deg,
+    transparent 0deg, #f36b32 1.1deg 9.9deg, transparent 11deg 180deg
+  );
+  mask-image: radial-gradient(circle closest-side,
+    transparent calc(100% - 12px),
+    black calc(100% - 11px) calc(100% - 9px),
+    transparent calc(100% - 8px)
+  );
+}
+
+@keyframes vinyl-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (max-width: 520px) {
+  .auth-page.dark {
+    --vinyl-visible: clamp(56px, 9.5svh, 82px);
+    --vinyl-width: min(610px, 135vw);
+    padding-block: 20px;
+  }
+
+  .auth-card {
+    width: min(100%, 320px);
+    padding: 18px 17px 20px;
+  }
+
+  .auth-card > h1 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .auth-card input[data-slot="input"],
+  .auth-card button[type="submit"] {
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 640px) {
+  .auth-page.dark {
+    padding-top: calc(var(--vinyl-visible) + 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-record { animation: none; }
+}

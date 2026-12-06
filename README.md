@@ -24,7 +24,7 @@ Unlike traditional AI chat applications, Trialog allows multiple users to intera
 
 | Category   | Technologies                           |
 | ---------- | -------------------------------------- |
-| Frontend   | React, TypeScript, Vite                |
+| Frontend   | React, TypeScript, Vite, React Router, Tailwind CSS, shadcn/ui, Axios |
 | Backend    | Go, Gin                                |
 | Database   | PostgreSQL, pgx                        |
 | Real-time  | WebSockets, WebRTC                     |
@@ -57,6 +57,17 @@ I tested first-time signup and repeat sign-in with both providers in the
 browser. I also confirmed that Trialog asks users to use their original
 sign-in method when the email is already registered.
 
-Next, I'll build the React auth screens. Signup and password reset emails
-use a test inbox locally. I'll switch delivery to each user's email when
-Trialog moves outside localhost.
+### React authentication screens
+
+I built separate sign-in and signup pages that share a responsive dark
+card and a slowly spinning vinyl background. The Google and GitHub buttons
+use their icons and start the existing OAuth flows. I checked the layout
+at laptop and phone sizes.
+
+I verified email sign-in from React through Axios to Go, including a
+successful request to a protected endpoint. Signup now has an email-code
+step. Next, I'll verify that flow end to end in React and connect the
+provider callbacks, password reset, and session controls to the UI.
+
+Signup and password reset emails use a test inbox locally. I'll switch
+delivery to each user's email when Trialog moves outside localhost.
